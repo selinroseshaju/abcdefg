@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fredoka', 'Baloo 2', 'Nunito', system-ui, sans-serif;
+    --font-hero: 'Titan One', 'Fredoka', system-ui, sans-serif;
+    --font-body: 'Nunito', system-ui, sans-serif;
+  }
+
+  .font-hero {
+    font-family: var(--font-hero);
+  }
+
+  body {
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes cloudDriftSlow {
+  0% { transform: translateX(-2%); }
+  50% { transform: translateX(3%); }
+  100% { transform: translateX(-2%); }
+}
+
+@keyframes grassSway {
+  0%, 100% { transform: skewX(0deg) rotate(0deg); }
+  50% { transform: skewX(3deg) rotate(1.5deg); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes wingFlap {
+  0%, 100% { transform: scaleX(1) rotate(0deg); }
+  50% { transform: scaleX(0.72) rotate(8deg); }
+}
+
+@keyframes sparklePulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 24s ease-in-out infinite;
+}
+
+.animate-grass-sway {
+  animation: grassSway 5.5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+.animate-wing-flap {
+  animation: wingFlap 0.45s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparklePulse 2.4s ease-in-out infinite;
+}
+
+.pookie-bob { animation: pookie-bob 2.2s ease-in-out infinite; }
+@keyframes pookie-bob { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(4deg) scale(1.05); } }
+.pookie-fly { position: absolute; left: 0; animation: pookie-fly linear infinite; }
+@keyframes pookie-fly { from { transform: translateX(-120px); } to { transform: translateX(105vw); } }
+.pookie-rise { position: absolute; top: 0; font-size: 4.5rem; font-weight: 900; -webkit-text-stroke: 3px white; animation: pookie-rise linear infinite; }
+@keyframes pookie-rise { from { transform: translateY(105vh) rotate(-20deg); } to { transform: translateY(-20vh) rotate(20deg); } }
+@media (prefers-reduced-motion: reduce) { .pookie-bob, .pookie-fly, .pookie-rise { animation: none; } .pookie-fly, .pookie-rise { display: none; } }
